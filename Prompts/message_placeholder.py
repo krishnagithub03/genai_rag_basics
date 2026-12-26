@@ -1,0 +1,18 @@
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+
+#template 
+template = ChatPromptTemplate([
+    ('system', 'You are a helpful customer support agent.'),
+    MessagesPlaceholder(variable_name='chat_history'),
+    ('human', '{query}'),
+])
+
+chat_history = []
+#load chat 
+with open("C:\\Users\\krishna.agrawal\\pdf_summarizer\\Prompts\\chat_history.txt", "r") as f:
+    chat_history.extend(f.readlines())
+
+prompt = template.invoke({'query' : HumanMessage(content='What is the status of my order?'), 'chat_history' : chat_history})
+
+print(prompt)
