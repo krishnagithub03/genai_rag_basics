@@ -11,3 +11,5 @@ langchain-huggingface
 langchain-chroma
 langchain_text_splitters
 streamlit
+elasticsearch
+ollama

@@ -39,6 +39,7 @@ import hashlib
 import os
 import tempfile
 
+from query_rewrite import query_rewrite
 import streamlit as st
 
 from pdf_loader import load_pdf
@@ -94,9 +95,11 @@ if "vector_store" in st.session_state:
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                docs = retrieve_docs(st.session_state.vector_store, query)
+                refined_query = query_rewrite(query)
+                print(f"Refined query: {refined_query}")
+                docs = retrieve_docs(st.session_state.vector_store, refined_query)
                 context = "\n".join([doc.page_content for doc in docs])
-                answer = answer_question(context, query)
+                answer = answer_question(context, refined_query)
             st.write(answer)
 
         st.session_state.chat_history.append({"role": "assistant", "content": answer})
